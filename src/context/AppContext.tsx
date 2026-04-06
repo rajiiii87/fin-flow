@@ -194,12 +194,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setProfileState(prev => ({ ...prev, ...next }));
   };
 
-  const setMonthlyBudget = (budget: number) => {
+  const updateMonthlyBudget = (budget: number) => {
     setMonthlyBudgetState(budget);
   };
 
   return (
-    <AppContext.Provider value={{ role, setRole, theme, toggleTheme, transactions, addTransaction, editTransaction, deleteTransaction, notifications, addNotification, markNotificationRead, searchQuery, setSearchQuery, profile, setProfile, monthlyBudget, setMonthlyBudget }}>
+    <AppContext.Provider value={{ role, setRole, theme, toggleTheme, transactions, addTransaction, editTransaction, deleteTransaction, notifications, addNotification, markNotificationRead, searchQuery, setSearchQuery, profile, setProfile, monthlyBudget, setMonthlyBudget: updateMonthlyBudget }}>
       {children}
     </AppContext.Provider>
   );
